@@ -1,0 +1,45 @@
+<div class="container">
+  <h1>Lista de Usuarios y Tareas</h1>
+
+  <div class="add-user-form">
+    <h3>Agregar Nuevo Usuario</h3>
+    <input [(ngModel)]="nuevoUsuario.nombre" placeholder="Nombre" />
+    <input [(ngModel)]="nuevoUsuario.apellido" placeholder="Apellido" />
+    <button (click)="agregarUsuario()" [disabled]="!nuevoUsuario.nombre || !nuevoUsuario.apellido">Agregar
+      Usuario</button>
+  </div>
+
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Tareas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of usuarios">
+        <td>{{ user.id }}</td>
+        <td>{{ user.nombre }}</td>
+        <td>{{ user.apellido }}</td>
+        <td>
+          <ul class="task-list" *ngIf="user.tareas.length > 0; else noTasks">
+            <li *ngFor="let task of user.tareas">
+              {{ task.descripcion }}
+            </li>
+          </ul>
+          <ng-template #noTasks><span class="no-tasks">Sin tareas asignadas</span></ng-template>
+
+          <div class="add-task-section">
+            <button class="add-btn" (click)="toggleAddTask(user)">+</button>
+            <div *ngIf="user.showAddTask" class="task-input">
+              <input [(ngModel)]="user.newTaskDescription" placeholder="Nueva tarea..." />
+              <button (click)="agregarTarea(user)">Guardar</button>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
